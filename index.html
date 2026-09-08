@@ -391,6 +391,21 @@
     color: var(--px-green);
     margin-bottom: 0.75rem;
   }
+  .course-toggle {
+    padding: 10px 14px;
+    margin: 0 -14px 0.75rem;
+    border-radius: 4px;
+    transition: background 0.15s ease;
+  }
+  .course-toggle:hover {
+    background: rgba(255,255,255,0.06);
+  }
+  .course-toggle:hover .course-toggle-arrow {
+    color: var(--px-yellow);
+  }
+  .course-toggle-arrow {
+    transition: transform 0.2s ease, color 0.15s ease;
+  }
   .exp-bullets { list-style: none; padding: 0; }
   .exp-bullets li {
     font-size: 15px;
@@ -1181,34 +1196,63 @@
 
   <!-- COURSEWORK CARDS -->
   <div style="max-width:800px;margin:0 auto;padding-top:0.5rem;">
-    <div style="font-family:var(--font-mono);font-size:10px;color:var(--px-yellow);letter-spacing:2px;margin-bottom:1.25rem;display:flex;align-items:center;gap:10px;">
-      GSU · RELEVANT COURSEWORK
+    <div onclick="toggleCourseGroup('courseCurrent')" class="course-toggle" style="cursor:pointer;user-select:none;display:flex;align-items:center;gap:10px;">
+      <span id="courseCurrent-arrow" class="course-toggle-arrow" style="font-family:var(--font-pixel);font-size:13px;color:var(--px-cyan);flex-shrink:0;">▸</span>
+      <span style="font-family:var(--font-mono);font-size:11px;font-weight:400;letter-spacing:1px;color:var(--px-yellow);">GSU · Current, Fall 2026</span>
       <span style="flex:1;height:1px;background:rgba(255,255,255,0.08);display:block;"></span>
+      <span style="font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,0.35);letter-spacing:0.5px;flex-shrink:0;">CLICK TO EXPAND</span>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;">
-      <div style="border:1px solid rgba(255,255,255,0.1);padding:1.25rem;position:relative;border-left:3px solid var(--px-green);">
-        <div style="font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--px-green);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase;">Managing with AI</div>
-        <div style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.7;">Information systems, agile methods, AI-driven project automation, risk assessment.</div>
+    <div style="height:2px;background:rgba(255,255,255,0.06);margin:0 0 1.25rem;"></div>
+    <div id="courseCurrent-content" style="overflow:hidden;max-height:0;transition:max-height 0.4s ease,opacity 0.3s ease,margin 0.3s ease;opacity:0;margin-bottom:0;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-bottom:2.5rem;">
+        <div style="border:1px solid rgba(255,255,255,0.1);padding:1.25rem;position:relative;border-left:3px solid var(--px-cyan);">
+          <div style="font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--px-cyan);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase;">Business Process Innovation</div>
+          <div style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.7;">Modeling and improving real-world business processes, and evaluating how enterprise systems, blockchain, IoT, and AI drive process innovation.</div>
+        </div>
+        <div style="border:1px solid rgba(255,255,255,0.1);padding:1.25rem;position:relative;border-left:3px solid var(--px-pink);">
+          <div style="font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--px-pink);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase;">Data Management for AI</div>
+          <div style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.7;">Managing structured and unstructured data: relational and NoSQL data models, SQL, database administration, security, and distributed systems.</div>
+        </div>
+        <div style="border:1px solid rgba(255,255,255,0.1);padding:1.25rem;position:relative;border-left:3px solid var(--px-yellow);">
+          <div style="font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--px-yellow);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase;">Systems Analysis</div>
+          <div style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.7;">Analysis and logical design of information systems, building requirements specifications through data- and process-oriented approaches.</div>
+        </div>
       </div>
-      <div style="border:1px solid rgba(255,255,255,0.1);padding:1.25rem;position:relative;border-left:3px solid var(--px-cyan);">
-        <div style="font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--px-cyan);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase;">Intro to CIS</div>
-        <div style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.7;">Data analysis in Excel: pivot charts, pivot tables, VLOOKUP, XLOOKUP, and data visualization.</div>
-      </div>
-      <div style="border:1px solid rgba(255,255,255,0.1);padding:1.25rem;position:relative;border-left:3px solid var(--px-pink);">
-        <div style="font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--px-pink);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase;">Intro to Programming</div>
-        <div style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.7;">Problem analysis, program design, debugging, and code optimization in Python.</div>
-      </div>
-      <div style="border:1px solid rgba(255,255,255,0.1);padding:1.25rem;position:relative;border-left:3px solid var(--px-yellow);">
-        <div style="font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--px-yellow);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase;">Business Communication</div>
-        <div style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.7;">Professional written, oral, and interpersonal communication; persuasion and career strategy.</div>
-      </div>
-      <div style="border:1px solid rgba(255,255,255,0.1);padding:1.25rem;position:relative;border-left:3px solid var(--px-purple);">
-        <div style="font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--px-purple);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase;">Business Analysis Mgmt</div>
-        <div style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.7;">Decision modeling: simulation, optimization, forecasting, and Monte Carlo analysis.</div>
-      </div>
-      <div style="border:1px solid rgba(255,255,255,0.1);padding:1.25rem;position:relative;border-left:3px solid var(--px-green);">
-        <div style="font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--px-green);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase;">Managing People in Orgs</div>
-        <div style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.7;">Leadership, workplace dynamics, and organizational behavior self-assessment.</div>
+    </div>
+
+    <div onclick="toggleCourseGroup('courseCompleted')" class="course-toggle" style="cursor:pointer;user-select:none;display:flex;align-items:center;gap:10px;">
+      <span id="courseCompleted-arrow" class="course-toggle-arrow" style="font-family:var(--font-pixel);font-size:13px;color:var(--px-cyan);flex-shrink:0;">▸</span>
+      <span style="font-family:var(--font-mono);font-size:11px;font-weight:400;letter-spacing:1px;color:var(--px-yellow);">GSU · Completed Coursework</span>
+      <span style="flex:1;height:1px;background:rgba(255,255,255,0.08);display:block;"></span>
+      <span style="font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,0.35);letter-spacing:0.5px;flex-shrink:0;">CLICK TO EXPAND</span>
+    </div>
+    <div style="height:2px;background:rgba(255,255,255,0.06);margin:0 0 1.25rem;"></div>
+    <div id="courseCompleted-content" style="overflow:hidden;max-height:0;transition:max-height 0.4s ease,opacity 0.3s ease;opacity:0;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;">
+        <div style="border:1px solid rgba(255,255,255,0.1);padding:1.25rem;position:relative;border-left:3px solid var(--px-green);">
+          <div style="font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--px-green);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase;">Managing with AI</div>
+          <div style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.7;">Information systems, agile methods, AI-driven project automation, risk assessment.</div>
+        </div>
+        <div style="border:1px solid rgba(255,255,255,0.1);padding:1.25rem;position:relative;border-left:3px solid var(--px-cyan);">
+          <div style="font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--px-cyan);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase;">Intro to CIS</div>
+          <div style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.7;">Data analysis in Excel: pivot charts, pivot tables, VLOOKUP, XLOOKUP, and data visualization.</div>
+        </div>
+        <div style="border:1px solid rgba(255,255,255,0.1);padding:1.25rem;position:relative;border-left:3px solid var(--px-pink);">
+          <div style="font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--px-pink);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase;">Intro to Programming</div>
+          <div style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.7;">Problem analysis, program design, debugging, and code optimization in Python.</div>
+        </div>
+        <div style="border:1px solid rgba(255,255,255,0.1);padding:1.25rem;position:relative;border-left:3px solid var(--px-yellow);">
+          <div style="font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--px-yellow);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase;">Business Communication</div>
+          <div style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.7;">Professional written, oral, and interpersonal communication; persuasion and career strategy.</div>
+        </div>
+        <div style="border:1px solid rgba(255,255,255,0.1);padding:1.25rem;position:relative;border-left:3px solid var(--px-purple);">
+          <div style="font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--px-purple);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase;">Business Analysis Mgmt</div>
+          <div style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.7;">Decision modeling: simulation, optimization, forecasting, and Monte Carlo analysis.</div>
+        </div>
+        <div style="border:1px solid rgba(255,255,255,0.1);padding:1.25rem;position:relative;border-left:3px solid var(--px-green);">
+          <div style="font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--px-green);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase;">Managing People in Orgs</div>
+          <div style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.7;">Leadership, workplace dynamics, and organizational behavior self-assessment.</div>
+        </div>
       </div>
     </div>
   </div>
@@ -1500,11 +1544,12 @@ function toggleRole(id) {
   }
 }
 
-/* ── COURSEWORK TOGGLE ── */
-function toggleCoursework() {
-  const content = document.getElementById('courseworkContent');
-  const arrow = document.getElementById('courseworkArrow');
-  const isOpen = content.style.maxHeight !== '0px' && content.style.maxHeight !== '';
+/* ── COURSEWORK GROUP TOGGLE ── */
+function toggleCourseGroup(id) {
+  const content = document.getElementById(id + '-content');
+  const arrow = document.getElementById(id + '-arrow');
+  if (!content) return;
+  const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
   if (isOpen) {
     content.style.maxHeight = '0';
     content.style.opacity = '0';
