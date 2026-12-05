@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peach State Systems Analysis · Ashlee Cranmer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  :root { --cream:#F5F0E8; --dark:#1A1A2E; --px-pink:#F0A0BC; --px-cyan:#7DDEE8; --px-yellow:#F0D080; --px-green:#88D87A; --px-purple:#C0A0E8; --px-orange:#F0B088; --px-blue:#A0B8F0; --font-pixel:'IBM Plex Mono',monospace; --font-body:'DM Sans',sans-serif; --font-mono:'IBM Plex Mono',monospace; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--cream); color:var(--dark); font-family:var(--font-body); overflow-x:hidden; }
+
+  nav { position:sticky; top:0; z-index:100; background:var(--dark); border-bottom:4px solid var(--px-blue); padding:0 2.5rem; display:flex; align-items:center; justify-content:space-between; height:56px; }
+  .nav-back { font-family:var(--font-pixel); font-size:11px; color:var(--px-blue); text-decoration:none; letter-spacing:1px; transition:opacity 0.15s; }
+  .nav-back:hover { opacity:0.7; }
+  .nav-logo { font-family:var(--font-pixel); font-size:11px; color:var(--px-yellow); }
+
+  .hero { background:var(--dark); padding:4rem 3rem 3rem; position:relative; overflow:hidden; }
+  .hero::before { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(160,184,240,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(160,184,240,0.06) 1px,transparent 1px); background-size:32px 32px; }
+  .hero-eyebrow { font-family:var(--font-mono); font-size:11px; color:var(--px-blue); letter-spacing:2px; margin-bottom:1rem; position:relative; }
+  .hero-eyebrow::before { content:'> '; color:rgba(255,255,255,0.4); }
+  .hero-title { font-family:var(--font-pixel); font-size:clamp(22px,3.5vw,36px); font-weight:500; color:#fff; line-height:1.3; margin-bottom:1rem; position:relative; }
+  .hero-title span { color:var(--px-blue); }
+  .hero-sub { font-size:15px; font-weight:300; color:rgba(255,255,255,0.6); max-width:640px; line-height:1.85; margin-bottom:2rem; position:relative; }
+  .hero-pills { display:flex; flex-wrap:wrap; gap:0.75rem; position:relative; }
+  .hero-pill { font-family:var(--font-pixel); font-size:11px; padding:8px 16px; border:1px solid rgba(255,255,255,0.2); color:rgba(255,255,255,0.75); letter-spacing:1px; }
+  .hero-pill span { color:var(--px-yellow); margin-right:6px; }
+
+  .content { max-width:860px; margin:0 auto; padding:3rem 2rem; }
+  .cs-label { font-family:var(--font-mono); font-size:13px; color:#3A5A9A; letter-spacing:2px; margin-bottom:1rem; display:flex; align-items:center; gap:10px; }
+  .cs-label::after { content:''; flex:1; height:1px; background:rgba(58,90,154,0.25); }
+  .cs-body { font-size:15px; font-weight:300; line-height:1.85; color:#444; }
+  .cs-body strong { font-weight:500; color:var(--dark); }
+  .px-divider { height:3px; background:repeating-linear-gradient(90deg,var(--dark) 0,var(--dark) 8px,transparent 8px,transparent 16px); opacity:0.1; margin:2.5rem 0; }
+
+  /* PROBLEM: CHANNELS */
+  .channels { background:var(--dark); border:2px solid var(--dark); padding:1.75rem; margin:1.5rem 0; position:relative; }
+  .channels::after { content:''; position:absolute; bottom:-6px; right:-6px; width:100%; height:100%; background:var(--px-blue); z-index:-1; }
+  .ch-label { font-family:var(--font-pixel); font-size:11px; color:var(--px-blue); margin-bottom:1.1rem; letter-spacing:1px; }
+  .ch-row { display:grid; grid-template-columns:repeat(5,1fr); gap:0.6rem; }
+  @media(max-width:600px){ .ch-row { grid-template-columns:repeat(2,1fr); } }
+  .ch { border:1px solid rgba(255,255,255,0.2); padding:0.8rem 0.7rem; text-align:center; }
+  .ch-name { font-family:var(--font-mono); font-size:12px; color:#fff; margin-bottom:6px; }
+  .ch-fate { font-size:12px; font-weight:300; line-height:1.45; }
+  .ch.ok { border-color:var(--px-green); } .ch.ok .ch-fate { color:var(--px-green); }
+  .ch.risk { border-color:var(--px-pink); border-style:dashed; } .ch.risk .ch-fate { color:var(--px-pink); }
+  .ch-note { font-size:14px; font-weight:300; color:rgba(255,255,255,0.7); line-height:1.75; margin-top:1.1rem; }
+  .ch-note strong { color:#fff; font-weight:500; }
+
+  /* STATS */
+  .stats-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1rem; margin:1.5rem 0; }
+  .stat-box { background:#fff; border:2px solid var(--dark); padding:1.25rem; position:relative; transition:transform 0.15s; }
+  .stat-box::after { content:''; position:absolute; bottom:-5px; right:-5px; width:100%; height:100%; z-index:-1; }
+  .stat-box:hover { transform:translate(-2px,-2px); }
+  .sb-blue::after { background:var(--px-blue); } .sb-pink::after { background:var(--px-pink); } .sb-yellow::after { background:var(--px-yellow); } .sb-green::after { background:var(--px-green); }
+  .sb-label { font-family:var(--font-pixel); font-size:11px; color:#888; margin-bottom:6px; letter-spacing:1px; }
+  .sb-num { font-family:var(--font-pixel); font-size:24px; font-weight:500; color:var(--dark); line-height:1; margin-bottom:6px; }
+  .sb-desc { font-size:14px; font-weight:300; color:#777; }
+
+  /* TEAM STRIP */
+  .team-strip { background:var(--dark); border:2px solid var(--px-blue); padding:1.75rem; margin:1.5rem 0; position:relative; }
+  .team-strip::after { content:''; position:absolute; bottom:-6px; right:-6px; width:100%; height:100%; background:var(--px-blue); z-index:-1; }
+  .ts-label { font-family:var(--font-pixel); font-size:11px; color:var(--px-blue); margin-bottom:1rem; letter-spacing:1px; }
+  .ts-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:1rem; }
+  .ts-item-role { font-family:var(--font-pixel); font-size:11px; color:rgba(255,255,255,0.45); margin-bottom:4px; }
+  .ts-item-role.me { color:var(--px-yellow); }
+  .ts-item-val { font-size:13.5px; font-weight:300; color:rgba(255,255,255,0.8); line-height:1.6; }
+
+  /* OBJECTIVES TABLE */
+  .obj-table { width:100%; border-collapse:collapse; margin:1.5rem 0; background:#fff; }
+  .obj-table th { font-family:var(--font-pixel); font-size:11px; font-weight:500; letter-spacing:1px; background:var(--dark); color:#fff; padding:10px 14px; text-align:left; border:1px solid var(--dark); }
+  .obj-table td { font-size:14px; font-weight:300; padding:12px 14px; border:1px solid rgba(0,0,0,0.1); vertical-align:top; line-height:1.6; color:#444; }
+  .obj-table td strong { font-weight:500; color:var(--dark); }
+  .obj-table .tgt { font-family:var(--font-mono); font-size:13px; font-weight:500; color:var(--dark); white-space:nowrap; }
+  @media(max-width:600px){
+    .obj-table thead{display:none;}
+    .obj-table, .obj-table tbody, .obj-table tr, .obj-table td{display:block; width:100%;}
+    .obj-table tr{border:2px solid var(--dark); margin-bottom:0.75rem; background:#fff;}
+    .obj-table td{border:none; padding:8px 14px;}
+    .obj-table td:first-child{background:var(--dark); color:#fff;} .obj-table td:first-child strong{color:#fff;}
+    .obj-table .tgt{white-space:normal; border-top:1px dashed rgba(0,0,0,0.15);}
+    .obj-table .tgt::before{content:'TARGET · '; font-weight:400; color:#3A5A9A;}
+    .obj-table{background:none;}
+  }
+
+  /* TIMELINE */
+  .ms-track { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:1.5rem 0; }
+  @media(max-width:640px){ .ms-track { grid-template-columns:1fr; } }
+  .ms { background:#fff; border:2px solid var(--dark); padding:1.4rem; position:relative; }
+  .ms::after { content:''; position:absolute; bottom:-5px; right:-5px; width:100%; height:100%; z-index:-1; }
+  .ms:nth-child(1)::after { background:var(--px-yellow); } .ms:nth-child(2)::after { background:var(--px-blue); } .ms:nth-child(3)::after { background:var(--px-green); }
+  .ms-tag { display:inline-block; font-family:var(--font-pixel); font-size:11px; background:var(--dark); color:var(--px-yellow); padding:4px 10px; margin-bottom:0.75rem; }
+  .ms-title { font-family:var(--font-pixel); font-size:13px; font-weight:500; margin-bottom:0.5rem; letter-spacing:0.5px; }
+  .ms-body { font-size:14px; font-weight:300; color:#555; line-height:1.7; }
+
+  /* FLOW */
+  .flow-wrap { background:#fff; border:2px solid var(--dark); padding:1.75rem; margin:1.5rem 0; position:relative; }
+  .flow-wrap::after { content:''; position:absolute; bottom:-7px; right:-7px; width:100%; height:100%; background:var(--px-yellow); z-index:-1; }
+  .flow-cap { font-family:var(--font-pixel); font-size:11px; color:#888; margin-bottom:1.1rem; letter-spacing:1px; }
+  .flow { display:grid; grid-template-columns:repeat(4,1fr); gap:0.6rem; counter-reset:s; }
+  @media(max-width:640px){ .flow { grid-template-columns:1fr 1fr; } }
+  .step { border:2px solid var(--dark); padding:0.7rem; font-size:13px; line-height:1.45; display:flex; flex-direction:column; gap:4px; }
+  .step b { font-family:var(--font-mono); font-size:11px; color:#3A5A9A; font-weight:700; }
+  .step.dec { background:rgba(240,208,128,0.35); border-style:dashed; }
+  .step.key { background:rgba(160,184,240,0.3); }
+  .arrow { align-self:center; font-family:var(--font-mono); color:#999; font-size:14px; }
+  @media(max-width:600px){ .arrow { display:none; } }
+  .flow-note { font-size:14px; font-weight:300; color:#555; line-height:1.75; margin-top:1.1rem; }
+  .flow-note strong { color:var(--dark); font-weight:500; }
+
+  /* MODEL CHIPS */
+  .model-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:0.75rem; margin:1.25rem 0; }
+  @media(max-width:640px){ .model-grid { grid-template-columns:1fr; } }
+  .model { background:var(--dark); padding:1rem 1.1rem; border-left:3px solid var(--px-blue); }
+  .model-name { font-family:var(--font-mono); font-size:12px; color:var(--px-blue); margin-bottom:4px; letter-spacing:0.5px; }
+  .model-q { font-size:13px; font-weight:300; color:rgba(255,255,255,0.7); line-height:1.55; }
+
+  /* ASSUMPTION CARDS */
+  .as-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin:1.5rem 0; }
+  @media(max-width:600px){ .as-grid { grid-template-columns:1fr; } }
+  .as-card { background:#fff; border:2px solid var(--dark); padding:1.4rem; position:relative; }
+  .as-card::after { content:''; position:absolute; bottom:-5px; right:-5px; width:100%; height:100%; z-index:-1; }
+  .as-card:nth-child(1)::after { background:var(--px-pink); } .as-card:nth-child(2)::after { background:var(--px-orange); }
+  .as-status { display:inline-block; font-family:var(--font-pixel); font-size:11px; padding:4px 10px; margin-bottom:0.75rem; background:var(--dark); }
+  .st-refuted { color:var(--px-pink); } .st-partly { color:var(--px-orange); }
+  .as-title { font-family:var(--font-pixel); font-size:12.5px; font-weight:500; margin-bottom:0.5rem; line-height:1.6; }
+  .as-body { font-size:14px; font-weight:300; color:#555; line-height:1.7; }
+  .as-body strong { font-weight:500; color:var(--dark); }
+
+  /* CALLOUT */
+  .callout { background:var(--dark); border-left:4px solid var(--px-yellow); padding:1.5rem 2rem; margin:1.5rem 0; }
+  .callout-label { font-family:var(--font-pixel); font-size:11px; color:var(--px-yellow); margin-bottom:0.6rem; letter-spacing:1px; }
+  .callout-body { font-size:14.5px; font-weight:300; color:rgba(255,255,255,0.7); line-height:1.8; }
+  .callout-body strong { color:#fff; font-weight:500; }
+
+  /* AUDIT */
+  .audit-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:1.5rem 0; }
+  @media(max-width:640px){ .audit-grid { grid-template-columns:1fr; } }
+  .audit { background:#fff; border:2px solid var(--dark); padding:1.25rem; }
+  .audit-head { font-family:var(--font-pixel); font-size:11px; letter-spacing:1px; margin-bottom:0.6rem; padding:3px 8px; display:inline-block; }
+  .a-keep { background:var(--px-green); } .a-fix { background:var(--px-yellow); } .a-cut { background:var(--px-pink); }
+  .audit ul { list-style:none; }
+  .audit li { font-size:13.5px; font-weight:300; color:#555; line-height:1.6; padding:0.2rem 0 0.2rem 1rem; position:relative; }
+  .audit li::before { content:'▸'; position:absolute; left:0; font-size:10px; top:6px; color:#3A5A9A; }
+
+  .reflection { background:#fff; border:2px solid var(--dark); padding:2rem; position:relative; }
+  .reflection::after { content:''; position:absolute; bottom:-6px; right:-6px; width:100%; height:100%; background:var(--px-yellow); z-index:-1; }
+  .ref-label { font-family:var(--font-pixel); font-size:11px; color:var(--px-yellow); background:var(--dark); display:inline-block; padding:5px 10px; margin-bottom:1rem; }
+  .ref-body { font-size:15px; font-weight:300; line-height:1.85; color:#444; }
+  .ref-body strong { font-weight:500; color:var(--dark); }
+
+  .back-wrap { text-align:center; padding:3rem 0 4rem; }
+  .back-btn { display:inline-block; font-family:var(--font-mono); font-size:12px; padding:14px 28px; background:var(--dark); color:var(--px-yellow); border:2px solid var(--dark); text-decoration:none; letter-spacing:1px; box-shadow:5px 5px 0 var(--px-yellow); transition:transform 0.1s,box-shadow 0.1s; }
+  .back-btn:hover { transform:translate(-3px,-3px); box-shadow:8px 8px 0 var(--px-yellow); }
+  @media(max-width:600px){ .content{padding:2rem 1.25rem;} .hero{padding:3rem 1.5rem 2.5rem;} nav{padding:0 1.25rem;} .channels{padding:1.25rem;} .callout{padding:1.25rem;} }
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-back" href="index.html#projects">← BACK TO PORTFOLIO</a>
+  <div class="nav-logo">AC.EXE</div>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow">TEAM PROJECT · SYSTEMS ANALYSIS · CIS 3300</div>
+  <h1 class="hero-title">PEACH STATE PROPERTY MGMT:<br><span>MAINTENANCE SYSTEM</span><br>REQUIREMENTS PACKAGE</h1>
+  <p class="hero-sub">A semester-long systems analysis for a property management company losing maintenance requests between five intake channels: stakeholder interviews, measurable objectives, 17 requirements, a full set of process and data models, and an AI-built prototype audited against all of it.</p>
+  <div class="hero-pills">
+    <div class="hero-pill"><span>COURSE</span>CIS 3300 · Systems Analysis · Georgia State University</div>
+    <div class="hero-pill"><span>TEAM</span>Team 6 · 4 members · Fall 2026</div>
+    <div class="hero-pill"><span>ROLE</span>Package Lead · Final Review & Submission</div>
+    <div class="hero-pill"><span>METHOD</span>Interviews · UML & ERD · Traceability</div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- 01 PROBLEM -->
+  <div style="margin-bottom:2.75rem;">
+    <div class="cs-label">01 · THE PROBLEM</div>
+    <div class="cs-body">Peach State Property Management's maintenance process had no single record that followed an issue from the first report to the accounting handoff. Residents reported problems however they liked, and only one channel reliably created a record.</div>
+    <div class="channels">
+      <div class="ch-label">WHERE A MAINTENANCE REPORT GOES TODAY</div>
+      <div class="ch-row">
+        <div class="ch ok"><div class="ch-name">Portal</div><div class="ch-fate">Creates a record</div></div>
+        <div class="ch risk"><div class="ch-name">Phone</div><div class="ch-fate">Voicemail found days later</div></div>
+        <div class="ch risk"><div class="ch-name">Email</div><div class="ch-fate">Sits in an inbox</div></div>
+        <div class="ch risk"><div class="ch-name">Text</div><div class="ch-fate">On a personal phone</div></div>
+        <div class="ch risk"><div class="ch-name">After-hours</div><div class="ch-fate">Paper slip, entered "later"</div></div>
+      </div>
+      <div class="ch-note">The gaps carried all the way through. Property managers became the <strong>switchboard</strong> for status calls, owner approvals lived in notes with "no name, no date, no figure," and a vendor invoice was paid <strong>without identifying the unit</strong>. The platform also overwrote owner history whenever a property changed hands.</div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box sb-blue"><div class="sb-label">INTAKE CHANNELS</div><div class="sb-num">5</div><div class="sb-desc">Only one created a record</div></div>
+      <div class="stat-box sb-pink"><div class="sb-label">OWNER STATUS CALLS</div><div class="sb-num">3–4/wk</div><div class="sb-desc">Just to ask "where's my repair?"</div></div>
+      <div class="stat-box sb-yellow"><div class="sb-label">REQUIREMENTS</div><div class="sb-num">17</div><div class="sb-desc">11 functional, 6 nonfunctional</div></div>
+      <div class="stat-box sb-green"><div class="sb-label">EVIDENCE RECORDS</div><div class="sb-num">25+</div><div class="sb-desc">Every claim traced to a source</div></div>
+    </div>
+    <div class="team-strip">
+      <div class="ts-label">TEAM 6 · WHO OWNED WHAT</div>
+      <div class="ts-grid">
+        <div><div class="ts-item-role me">ASHLEE · PACKAGE LEAD</div><div class="ts-item-val">Executive summary, corrections log, objectives, evidence appendix; assembled, reviewed, and submitted all three milestones</div></div>
+        <div><div class="ts-item-role">SARAH · STAKEHOLDERS</div><div class="ts-item-val">Stakeholder analysis, assumptions, requirements catalog</div></div>
+        <div><div class="ts-item-role">TAHJ · MODELS</div><div class="ts-item-val">Context diagrams, ERD, prototype audit section</div></div>
+        <div><div class="ts-item-role">MAHNOOR · TRACEABILITY</div><div class="ts-item-val">Traceability matrix, open questions, consistency review</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="px-divider"></div>
+
+  <!-- 02 OBJECTIVES -->
+  <div style="margin-bottom:2.75rem;">
+    <div class="cs-label">02 · OBJECTIVES I DEFINED</div>
+    <div class="cs-body">Nobody at Peach State was measuring the problem, so a target alone would have been meaningless. I wrote each objective with a <strong>baseline, or a concrete plan, owner, and timeframe for collecting one</strong> before go-live.</div>
+    <table class="obj-table">
+      <thead><tr><th>OBJECTIVE</th><th>BASELINE &amp; HOW WE GET IT</th><th>TARGET (90 DAYS)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Reports become records</strong></td><td>Unknown. The system only stores when a request was entered, not when it was first reported. Carlos and Priya log every report by channel for 4 weeks.</td><td class="tgt">≥95% within 1 business day</td></tr>
+        <tr><td><strong>Fewer status-only owner calls</strong></td><td>About 3–4 a week, more during big jobs (Priya's estimate). Priya logs them for 4 weeks to confirm.</td><td class="tgt">25% reduction</td></tr>
+        <tr><td><strong>Clean accounting handoff</strong></td><td>Unknown; nobody counts follow-ups. Rachel checks whether the export can count them, otherwise Jordan tags follow-up emails.</td><td class="tgt">≥95% need no follow-up</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="px-divider"></div>
+
+  <!-- 03 PROCESS -->
+  <div style="margin-bottom:2.75rem;">
+    <div class="cs-label">03 · THREE MILESTONES, ONE PACKAGE</div>
+    <div class="ms-track">
+      <div class="ms"><span class="ms-tag">M1 · OCT</span><div class="ms-title">UNDERSTAND THE PROBLEM</div><div class="ms-body">Simulated stakeholder interviews with six roles, a problem statement, scope, user stories, and business rules drawn from real case documents.</div></div>
+      <div class="ms"><span class="ms-tag">M2 · NOV</span><div class="ms-title">MODEL THE SYSTEM</div><div class="ms-body">Context, workflow, domain, ERD, data dictionary, and after-hours sequence diagrams. Revised and resubmitted after instructor feedback.</div></div>
+      <div class="ms"><span class="ms-tag">M3 · DEC 4</span><div class="ms-title">SPECIFY & DEFEND</div><div class="ms-body">A 91-page final package with acceptance criteria, a traceability matrix, a prototype audit, and a recorded team defense.</div></div>
+    </div>
+    <div class="callout">
+      <div class="callout-label">EVERY PIECE OF FEEDBACK, ANSWERED</div>
+      <div class="callout-body">M3's most heavily weighted section was proving that all M1 and M2 feedback had been handled. I owned it: <strong>all 31 instructor comments plus every peer-review finding</strong>, each with what changed and the exact section and page where the fix lives. That forced the whole team to actually close every issue instead of copying old work forward.</div>
+    </div>
+  </div>
+
+  <div class="px-divider"></div>
+
+  <!-- 04 MODELS -->
+  <div style="margin-bottom:2.75rem;">
+    <div class="cs-label">04 · WHAT WE MODELED</div>
+    <div class="cs-body">Each model had to state the question it answers. Together they describe one system, which we checked with a formal consistency review before submission.</div>
+    <div class="model-grid">
+      <div class="model"><div class="model-name">CONTEXT DIAGRAMS</div><div class="model-q">Who exchanges information with maintenance, as-is vs. to-be?</div></div>
+      <div class="model"><div class="model-name">WORKFLOW (6 FIGURES)</div><div class="model-q">How does an issue move from report to closed repair?</div></div>
+      <div class="model"><div class="model-name">DOMAIN MODEL + ERD</div><div class="model-q">What must be kept to connect requests, approvals, and invoices?</div></div>
+      <div class="model"><div class="model-name">DATA DICTIONARY</div><div class="model-q">What does each field mean, and when can it be blank?</div></div>
+      <div class="model"><div class="model-name">SEQUENCE DIAGRAMS</div><div class="model-q">How does an after-hours call reach the system, and how do failures get caught?</div></div>
+      <div class="model"><div class="model-name">TRACEABILITY MATRIX</div><div class="model-q">For any requirement: its objective, model, test, and evidence.</div></div>
+    </div>
+    <div class="flow-wrap">
+      <div class="flow-cap">PROPOSED INTAKE FLOW (SIMPLIFIED FROM FIGURE 5.2A–B)</div>
+      <div class="flow">
+        <div class="step"><b>A</b>Report received on any channel</div>
+        <div class="step key"><b>C</b>Save a numbered Maintenance Request immediately</div>
+        <div class="step dec"><b>D</b>Possible duplicate? Human links, never auto-merge</div>
+        <div class="step dec"><b>I</b>Info complete? If not, Pending Information</div>
+        <div class="step"><b>L</b>Coordinator triages and sets priority</div>
+        <div class="step dec"><b>U</b>Over the owner's approval threshold?</div>
+        <div class="step key"><b>V</b>Authorized Work Order created</div>
+      </div>
+      <div class="flow-note">The key design move was <strong>separating what was reported (a Maintenance Request) from an assigned job (a Work Order)</strong>. Every report gets a number the moment it arrives, even if it's anonymous or about a common area, so nothing waits on someone's memory. One request can produce several work orders.</div>
+    </div>
+  </div>
+
+  <div class="px-divider"></div>
+
+  <!-- 05 ASSUMPTIONS -->
+  <div style="margin-bottom:2.75rem;">
+    <div class="cs-label">05 · ASSUMPTIONS THE EVIDENCE OVERTURNED</div>
+    <div class="cs-body">We tracked every assumption to a status of confirmed, refuted, or still assumed. Two of them changed the architecture.</div>
+    <div class="as-grid">
+      <div class="as-card"><span class="as-status st-refuted">REFUTED</span><div class="as-title">ONE APPROVAL THRESHOLD FOR EVERY PROPERTY</div><div class="as-body">The real management agreements showed one owner requires sign-off at <strong>$300</strong> while another allows up to <strong>$2,000</strong>. The threshold moved off a global setting and onto each Management Agreement.</div></div>
+      <div class="as-card"><span class="as-status st-partly">PARTLY REFUTED</span><div class="as-title">OWNER HISTORY IS PERMANENTLY LOST</div><div class="as-body">IT clarified that records aren't deleted, only the owner field is overwritten, and backups only reach back so far. The design adds a <strong>historical log</strong> so "who owned this when it was repaired" is never a guess.</div></div>
+    </div>
+    <div class="callout">
+      <div class="callout-label">THE CONSISTENCY FINDING THAT MATTERED MOST</div>
+      <div class="callout-body">Our workflow recorded owner approval <strong>before a Work Order existed</strong>, but the database required every approval to point to one. A developer following both documents couldn't have saved an approval at all, and repairs would have been authorized with no record. Approvals now attach to the request first.</div>
+    </div>
+  </div>
+
+  <div class="px-divider"></div>
+
+  <!-- 06 PROTOTYPE -->
+  <div style="margin-bottom:2.75rem;">
+    <div class="cs-label">06 · THE PROTOTYPE & ITS AUDIT</div>
+    <div class="cs-body">I built a six-screen clickable prototype with Claude from two of our user stories: resident submission, staff intake, triage queue, work order, owner portal, and an operations dashboard. Then we audited it in both directions (does every criterion have a feature, does every feature have a requirement) and ran <strong>11 logic checks</strong> against its code. The most useful finding: <strong>the AI built exactly what we asked for, and our prompt was wrong.</strong> Follow-up interviews showed stakeholders didn't want what our original stories described.</div>
+    <div class="audit-grid">
+      <div class="audit"><span class="audit-head a-keep">KEEP</span><ul><li>Centralized intake across channels</li><li>Source tracking on every report</li><li>Missing-information flags that block triage</li></ul></div>
+      <div class="audit"><span class="audit-head a-fix">FIX</span><ul><li>Save a request first; create the work order only after triage</li><li>Allow common-area and anonymous reports</li><li>Add after-hours intake and duplicate review</li></ul></div>
+      <div class="audit"><span class="audit-head a-cut">CUT</span><ul><li>Predicted completion dates shown to owners</li><li>Estimate-accuracy metrics</li><li>A notification for every routine status change</li></ul></div>
+    </div>
+  </div>
+
+  <div class="px-divider"></div>
+
+  <!-- 07 REFLECTION -->
+  <div style="margin-bottom:2.75rem;">
+    <div class="cs-label">07 · REFLECTION</div>
+    <div class="reflection">
+      <div class="ref-label">WHAT I LEARNED</div>
+      <div class="ref-body">This project changed how I think about requirements. The first lesson was that <strong>stakeholders rarely agree, and they don't always say what they mean the first time</strong>. Each interview added a new piece, and the follow-ups were where the real requirements came out, like the coordinator who needed every report saved first, even anonymous ones. The second was that <strong>every requirement needs a source and a test</strong>: an interview behind it, a model that supports it, and a Given/When/Then criterion that can prove it. Tracing them that way made gaps visible that confident wording would have hidden. Modeling taught me that a diagram is really a way of asking questions. Splitting Maintenance Requests from Work Orders only became obvious once the ERD and the workflow had to agree. And the prototype taught me that <strong>AI builds exactly what you specify</strong>, so getting the requirements right comes first and checking the output honestly comes second.</div>
+    </div>
+  </div>
+
+</div>
+<div class="back-wrap"><a class="back-btn" href="index.html#projects">← BACK TO PORTFOLIO</a></div>
+</body>
+</html>
