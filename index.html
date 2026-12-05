@@ -635,6 +635,7 @@
   .project-card.pc-yellow::after{ background: #F0D080; }
   .project-card.pc-purple::after{ background: #C0A0E8; }
   .project-card.pc-orange::after{ background: #F0B088; }
+  .project-card.pc-blue::after  { background: #A0B8F0; }
 
   .pc-type {
     font-family: var(--font-mono);
@@ -651,6 +652,7 @@
   .pc-type.t-yellow { color: #F0D080;  border-color: #F0D080; }
   .pc-type.t-purple { color: #C0A0E8;  border-color: #C0A0E8; }
   .pc-type.t-orange { color: #F0B088;  border-color: #F0B088; }
+  .pc-type.t-blue   { color: #A0B8F0;  border-color: #A0B8F0; }
 
   .pc-title {
     font-family: var(--font-pixel);
@@ -685,6 +687,55 @@
     gap: 6px;
   }
   .pc-cta::after { content: '→'; }
+
+  /* ── MORE PROJECTS TOGGLE ── */
+  .project-card.pc-extra { display: none; }
+  .projects-grid.show-all .project-card.pc-extra { display: block; animation: fadeUp 0.4s ease both; }
+  .more-wrap { text-align: center; margin-top: 2.5rem; }
+  .more-btn {
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: 1px;
+    padding: 14px 26px; background: var(--dark); color: var(--px-yellow);
+    border: 2px solid var(--dark); cursor: pointer;
+    box-shadow: 5px 5px 0 var(--px-yellow);
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+  .more-btn:hover { transform: translate(-3px,-3px); box-shadow: 8px 8px 0 var(--px-yellow); }
+  .more-btn:focus-visible { outline: 3px solid var(--px-cyan); outline-offset: 3px; }
+  .more-arrow { transition: transform 0.2s ease; }
+  .more-btn[aria-expanded="true"] .more-arrow { transform: rotate(180deg); }
+
+  /* ── TOOLS GRID: uniform, compact tiles ── */
+  .tools-grid {
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 0.5rem;
+  }
+  .tool-pill {
+    padding: 0.45rem 0.8rem;
+    font-size: 11px;
+    line-height: 1.3;
+    min-height: 46px;
+    gap: 8px;
+  }
+  .tool-dot { width: 7px; height: 7px; }
+  @media (max-width: 600px) { .tools-grid { grid-template-columns: 1fr 1fr; } .tool-pill { font-size: 10.5px; padding: 0.45rem 0.65rem; min-height: 58px; } }
+
+  .tools-group { margin-bottom: 1.1rem; }
+  .tools-group:last-child { margin-bottom: 0; }
+  .tools-group-label {
+    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 1.5px; color: #555;
+    margin-bottom: 0.5rem; display: flex; align-items: center; gap: 10px;
+  }
+  .tools-group-label::after { content: ''; flex: 1; height: 1px; background: rgba(0,0,0,0.12); }
+
+  /* ── INTERESTS: compact cards ── */
+  .expertise-grid { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1.1rem; }
+  .exp-card { padding: 1.25rem 1.2rem; }
+  .exp-card-icon { font-size: 20px; margin-bottom: 0.7rem; }
+  .exp-card-title { font-size: 12px; margin-bottom: 0.5rem; letter-spacing: 0.75px; }
+  .exp-card-body { font-size: 13px; line-height: 1.65; margin-bottom: 0.85rem; }
+  .exp-tag { font-size: 9.5px; padding: 3px 8px; line-height: 1.5; }
 
   /* ── FOOTER ── */
   footer {
@@ -794,6 +845,7 @@
   .project-card.pc-pink:hover  { box-shadow: 0 8px 32px rgba(240,160,188,0.2); }
   .project-card.pc-purple:hover{ box-shadow: 0 8px 32px rgba(192,160,232,0.2); }
   .project-card.pc-orange:hover{ box-shadow: 0 8px 32px rgba(240,176,136,0.2); }
+  .project-card.pc-blue:hover  { box-shadow: 0 8px 32px rgba(160,184,240,0.2); }
 
   /* "VIEW CASE STUDY" arrow slide */
   .pc-cta { transition: gap 0.15s; }
@@ -1198,24 +1250,28 @@
   <div style="max-width:800px;margin:0 auto;padding-top:0.5rem;">
     <div onclick="toggleCourseGroup('courseCurrent')" class="course-toggle" style="cursor:pointer;user-select:none;display:flex;align-items:center;gap:10px;">
       <span id="courseCurrent-arrow" class="course-toggle-arrow" style="font-family:var(--font-pixel);font-size:13px;color:var(--px-cyan);flex-shrink:0;">▸</span>
-      <span style="font-family:var(--font-mono);font-size:11px;font-weight:400;letter-spacing:1px;color:var(--px-yellow);">GSU · Current, Fall 2026</span>
+      <span style="font-family:var(--font-mono);font-size:11px;font-weight:400;letter-spacing:1px;color:var(--px-yellow);">GSU · Current, Spring 2027</span>
       <span style="flex:1;height:1px;background:rgba(255,255,255,0.08);display:block;"></span>
       <span style="font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,0.35);letter-spacing:0.5px;flex-shrink:0;">CLICK TO EXPAND</span>
     </div>
     <div style="height:2px;background:rgba(255,255,255,0.06);margin:0 0 1.25rem;"></div>
     <div id="courseCurrent-content" style="overflow:hidden;max-height:0;transition:max-height 0.4s ease,opacity 0.3s ease,margin 0.3s ease;opacity:0;margin-bottom:0;">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-bottom:2.5rem;">
-        <div style="border:1px solid rgba(255,255,255,0.1);padding:1.25rem;position:relative;border-left:3px solid var(--px-cyan);">
-          <div style="font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--px-cyan);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase;">Business Process Innovation</div>
-          <div style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.7;">Modeling and improving real-world business processes, and evaluating how enterprise systems, blockchain, IoT, and AI drive process innovation.</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:1rem;margin-bottom:2.5rem;">
+        <div style="border:1px solid rgba(255,255,255,0.1);padding:1.25rem;position:relative;border-left:3px solid var(--px-green);">
+          <div style="font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--px-green);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase;">Data Science Foundations</div>
+          <div style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.7;">Machine learning algorithms for organizing, analyzing, and visualizing organizational data to deliver timely business intelligence.</div>
         </div>
-        <div style="border:1px solid rgba(255,255,255,0.1);padding:1.25rem;position:relative;border-left:3px solid var(--px-pink);">
-          <div style="font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--px-pink);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase;">Data Management for AI</div>
-          <div style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.7;">Managing structured and unstructured data: relational and NoSQL data models, SQL, database administration, security, and distributed systems.</div>
+        <div style="border:1px solid rgba(255,255,255,0.1);padding:1.25rem;position:relative;border-left:3px solid var(--px-cyan);">
+          <div style="font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--px-cyan);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase;">Design &amp; Build Innovative IT Systems</div>
+          <div style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.7;">Designing business processes to meet organizational goals, then building a working IT system to manage them.</div>
         </div>
         <div style="border:1px solid rgba(255,255,255,0.1);padding:1.25rem;position:relative;border-left:3px solid var(--px-yellow);">
-          <div style="font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--px-yellow);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase;">Systems Analysis</div>
-          <div style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.7;">Analysis and logical design of information systems, building requirements specifications through data- and process-oriented approaches.</div>
+          <div style="font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--px-yellow);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase;">Strategic Management</div>
+          <div style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.7;">BBA capstone integrating the business core to tackle long-term strategy, with a cross-functional team competing in a strategy simulation.</div>
+        </div>
+        <div style="border:1px solid rgba(255,255,255,0.1);padding:1.25rem;position:relative;border-left:3px solid var(--px-purple);">
+          <div style="font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--px-purple);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase;">System Development Projects</div>
+          <div style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.7;">Team-based capstone applying CIS skills to a larger, real-world systems problem, with client meetings.</div>
         </div>
       </div>
     </div>
@@ -1229,6 +1285,18 @@
     <div style="height:2px;background:rgba(255,255,255,0.06);margin:0 0 1.25rem;"></div>
     <div id="courseCompleted-content" style="overflow:hidden;max-height:0;transition:max-height 0.4s ease,opacity 0.3s ease;opacity:0;">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;">
+        <div style="border:1px solid rgba(255,255,255,0.1);padding:1.25rem;position:relative;border-left:3px solid var(--px-cyan);">
+          <div style="font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--px-cyan);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase;">Business Process Innovation</div>
+          <div style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.7;">Hands-on ERP work in SAP S/4HANA: executing procurement, fulfillment, production, inventory, and material planning processes end to end, and tracing how each step posts to financial accounting.</div>
+        </div>
+        <div style="border:1px solid rgba(255,255,255,0.1);padding:1.25rem;position:relative;border-left:3px solid var(--px-pink);">
+          <div style="font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--px-pink);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase;">Data Management for AI</div>
+          <div style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.7;">Managing structured and unstructured data: relational and NoSQL data models, SQL, database administration, security, and distributed systems.</div>
+        </div>
+        <div style="border:1px solid rgba(255,255,255,0.1);padding:1.25rem;position:relative;border-left:3px solid var(--px-yellow);">
+          <div style="font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--px-yellow);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase;">Systems Analysis</div>
+          <div style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.7;">Analysis and logical design of information systems, building requirements specifications through data- and process-oriented approaches.</div>
+        </div>
         <div style="border:1px solid rgba(255,255,255,0.1);padding:1.25rem;position:relative;border-left:3px solid var(--px-green);">
           <div style="font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--px-green);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase;">Managing with AI</div>
           <div style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.7;">Information systems, agile methods, AI-driven project automation, risk assessment.</div>
@@ -1266,7 +1334,31 @@
     <div class="section-title">PROJECTS</div>
     <div class="section-line"></div>
   </div>
-  <div class="projects-grid">
+  <div class="projects-grid" id="projectsGrid">
+
+    <a class="project-card pc-blue" href="peach-state.html">
+      <div class="pc-type t-blue">SYSTEMS ANALYSIS · REQUIREMENTS</div>
+      <div class="pc-title">PEACH STATE<br>MAINTENANCE SYSTEM</div>
+      <div class="pc-desc">A full requirements package for a property manager losing maintenance requests across five channels: interviews, 17 requirements, process and data models, and an audited AI prototype.</div>
+      <div class="pc-tags">
+        <span class="pc-tag">Requirements</span>
+        <span class="pc-tag">ERD &amp; UML</span>
+        <span class="pc-tag">Traceability</span>
+      </div>
+      <div class="pc-cta">VIEW CASE STUDY</div>
+    </a>
+
+    <a class="project-card pc-pink" href="fellinis-pizza.html">
+      <div class="pc-type t-pink">DATABASE · SQL</div>
+      <div class="pc-title">FELLINI'S PIZZA<br>DATABASE</div>
+      <div class="pc-desc">A MySQL database for a four-location Atlanta pizza chain, from EER diagram and 3NF schema to constraint-enforced tables and ten business queries.</div>
+      <div class="pc-tags">
+        <span class="pc-tag">MySQL</span>
+        <span class="pc-tag">Normalization</span>
+        <span class="pc-tag">Data Modeling</span>
+      </div>
+      <div class="pc-cta">VIEW CASE STUDY</div>
+    </a>
 
     <a class="project-card pc-cyan" href="dignified-days.html">
       <div class="pc-type t-cyan">IT STRATEGY · DATA</div>
@@ -1276,42 +1368,6 @@
         <span class="pc-tag">Business Case</span>
         <span class="pc-tag">NPV Analysis</span>
         <span class="pc-tag">AI Strategy</span>
-      </div>
-      <div class="pc-cta">VIEW CASE STUDY</div>
-    </a>
-
-    <a class="project-card pc-green" href="colombia-eti.html">
-      <div class="pc-type t-green">RESEARCH · SUSTAINABILITY</div>
-      <div class="pc-title">COLOMBIA<br>SUSTAINABILITY ETI</div>
-      <div class="pc-desc">A cross-university Virtual Exchange with UNIFOR Brazil analyzing two sustainability innovations and their business and policy impact in Colombia.</div>
-      <div class="pc-tags">
-        <span class="pc-tag">International Business</span>
-        <span class="pc-tag">ESG</span>
-        <span class="pc-tag">Policy Analysis</span>
-      </div>
-      <div class="pc-cta">VIEW CASE STUDY</div>
-    </a>
-
-    <a class="project-card pc-yellow" href="madd-marketing.html">
-      <div class="pc-type t-yellow">MARKETING · STRATEGY</div>
-      <div class="pc-title">MADD MARKETING:<br>DIAZ BROTHERS</div>
-      <div class="pc-desc">A full annual marketing plan for a real Norcross, GA restaurant: SWOT, 4 P's audit, digital & traditional recommendations, and a 12-month roadmap.</div>
-      <div class="pc-tags">
-        <span class="pc-tag">SWOT Analysis</span>
-        <span class="pc-tag">4 P's Framework</span>
-        <span class="pc-tag">Digital Strategy</span>
-      </div>
-      <div class="pc-cta">VIEW CASE STUDY</div>
-    </a>
-
-    <a class="project-card pc-purple" href="bosnia-integration.html">
-      <div class="pc-type t-purple">COMMUNICATION · STRATEGY</div>
-      <div class="pc-title">BRIDGE TO SARAJEVO:<br>CROSS-CULTURAL COMMS</div>
-      <div class="pc-desc">A team analysis of the communication gap between a US headquarters and Coca-Cola's Bosnia office, using Hofstede's Dimensions to build strategy recommendations.</div>
-      <div class="pc-tags">
-        <span class="pc-tag">Hofstede's Dimensions</span>
-        <span class="pc-tag">Cross-Cultural Comms</span>
-        <span class="pc-tag">Team Leadership</span>
       </div>
       <div class="pc-cta">VIEW CASE STUDY</div>
     </a>
@@ -1328,6 +1384,48 @@
       <div class="pc-cta">VIEW CASE STUDY</div>
     </a>
 
+    <a class="project-card pc-extra pc-green" href="colombia-eti.html">
+      <div class="pc-type t-green">RESEARCH · SUSTAINABILITY</div>
+      <div class="pc-title">COLOMBIA<br>SUSTAINABILITY ETI</div>
+      <div class="pc-desc">A cross-university Virtual Exchange with UNIFOR Brazil analyzing two sustainability innovations and their business and policy impact in Colombia.</div>
+      <div class="pc-tags">
+        <span class="pc-tag">International Business</span>
+        <span class="pc-tag">ESG</span>
+        <span class="pc-tag">Policy Analysis</span>
+      </div>
+      <div class="pc-cta">VIEW CASE STUDY</div>
+    </a>
+
+    <a class="project-card pc-extra pc-yellow" href="madd-marketing.html">
+      <div class="pc-type t-yellow">MARKETING · STRATEGY</div>
+      <div class="pc-title">MADD MARKETING:<br>DIAZ BROTHERS</div>
+      <div class="pc-desc">A full annual marketing plan for a real Norcross, GA restaurant: SWOT, 4 P's audit, digital & traditional recommendations, and a 12-month roadmap.</div>
+      <div class="pc-tags">
+        <span class="pc-tag">SWOT Analysis</span>
+        <span class="pc-tag">4 P's Framework</span>
+        <span class="pc-tag">Digital Strategy</span>
+      </div>
+      <div class="pc-cta">VIEW CASE STUDY</div>
+    </a>
+
+    <a class="project-card pc-extra pc-purple" href="bosnia-integration.html">
+      <div class="pc-type t-purple">COMMUNICATION · STRATEGY</div>
+      <div class="pc-title">BRIDGE TO SARAJEVO:<br>CROSS-CULTURAL COMMS</div>
+      <div class="pc-desc">A team analysis of the communication gap between a US headquarters and Coca-Cola's Bosnia office, using Hofstede's Dimensions to build strategy recommendations.</div>
+      <div class="pc-tags">
+        <span class="pc-tag">Hofstede's Dimensions</span>
+        <span class="pc-tag">Cross-Cultural Comms</span>
+        <span class="pc-tag">Team Leadership</span>
+      </div>
+      <div class="pc-cta">VIEW CASE STUDY</div>
+    </a>
+
+  </div>
+  <div class="more-wrap">
+    <button class="more-btn" id="moreBtn" type="button" aria-expanded="false" aria-controls="projectsGrid">
+      <span class="more-label">CLICK HERE FOR MORE PROJECTS (3)</span>
+      <span class="more-arrow" aria-hidden="true">▾</span>
+    </button>
   </div>
 </section>
 
@@ -1338,7 +1436,7 @@
     <div class="section-title">TOOLS &amp; TECH</div>
     <div class="section-line"></div>
   </div>
-  <div class="tools-grid" id="toolsGrid"></div>
+  <div class="tools-groups" id="toolsGroups"></div>
 </section>
 
 <!-- CERTIFICATIONS -->
@@ -1484,7 +1582,7 @@
 /* ── skills ticker ── */
 (function() {
   const skills = [
-    'EXCEL','POWER BI','PYTHON','SQL','TABLEAU','DATA CLEANING',
+    'EXCEL','POWER BI','PYTHON','SQL','DATA CLEANING',
     'DATA VISUALIZATION','PIVOT TABLES','VLOOKUP / XLOOKUP','AGILE',
     'PROCESS OPTIMIZATION','WORKFLOW DESIGN','PROJECT MANAGEMENT',
     'IT SOLUTION DESIGN','IT STRATEGY','UX THINKING',
@@ -1502,28 +1600,45 @@
   });
 })();
 
-/* ── tools grid ── */
+/* ── tools grid (grouped by what the tool does) ── */
 (function() {
-  const tools = [
-    { name: 'Microsoft Excel',              color: '#88D87A' },
-    { name: 'Power BI',                     color: '#88D87A' },
-    { name: 'Python',                       color: '#88D87A' },
-    { name: 'Microsoft Office',             color: '#7DDEE8' },
-    { name: 'Agile / Scrum',               color: '#C0A0E8' },
-    { name: 'SQL',                          color: '#88D87A' },
-    { name: 'Data Cleaning',               color: '#88D87A' },
-    { name: 'Risk Assessment',             color: '#F0D080' },
-    { name: 'Smartsheet',                  color: '#C0A0E8' },
-    { name: 'Figma',                       color: '#F0A0BC' },
-    { name: 'Forecasting & Regression Modeling', color: '#88D87A' },
+  /* Dot colors match the interest cards: green = Data Analysis, cyan = IT Strategy,
+     yellow = Data-Based Operational Thinking, pink = UX Design, purple = Project Management */
+  const groups = [
+    { label: 'DATA & ANALYTICS', tools: [
+      { name: 'Microsoft Excel',                   color: '#88D87A' },
+      { name: 'Power BI',                          color: '#88D87A' },
+      { name: 'Python',                            color: '#88D87A' },
+      { name: 'SQL (MySQL)',                       color: '#88D87A' },
+      { name: 'Forecasting & Regression Modeling', color: '#88D87A' },
+    ]},
+    { label: 'DATABASE & SYSTEMS DESIGN', tools: [
+      { name: 'DBeaver',                           color: '#88D87A' },
+      { name: 'Data Modeling & ERDs',              color: '#7DDEE8' },
+      { name: 'Requirements Analysis',             color: '#7DDEE8' },
+      { name: 'draw.io',                           color: '#7DDEE8' },
+      { name: 'Mermaid',                           color: '#7DDEE8' },
+    ]},
+    { label: 'BUSINESS SYSTEMS & PROJECT MGMT', tools: [
+      { name: 'SAP S/4HANA',                       color: '#F0D080' },
+      { name: 'Agile / Scrum',                     color: '#C0A0E8' },
+      { name: 'Smartsheet',                        color: '#C0A0E8' },
+    ]},
+    { label: 'DESIGN & AI', tools: [
+      { name: 'Canva',                             color: '#F0A0BC' },
+      { name: 'AI Prototyping (Claude)',           color: '#F0A0BC' },
+    ]},
   ];
-  const grid = document.getElementById('toolsGrid');
-  if (!grid) return;
-  tools.forEach(t => {
-    const pill = document.createElement('div');
-    pill.className = 'tool-pill';
-    pill.innerHTML = `<div class="tool-dot" style="background:${t.color};"></div>${t.name}`;
-    grid.appendChild(pill);
+  const wrap = document.getElementById('toolsGroups');
+  if (!wrap) return;
+  groups.forEach(g => {
+    const group = document.createElement('div');
+    group.className = 'tools-group';
+    group.innerHTML = `<div class="tools-group-label">${g.label}</div>` +
+      `<div class="tools-grid">${g.tools.map(t =>
+        `<div class="tool-pill"><div class="tool-dot" style="background:${t.color};"></div>${t.name}</div>`
+      ).join('')}</div>`;
+    wrap.appendChild(group);
   });
 })();
 
@@ -1560,6 +1675,21 @@ function toggleCourseGroup(id) {
     arrow.style.transform = 'rotate(90deg)';
   }
 }
+
+/* ── MORE PROJECTS TOGGLE ── */
+(function() {
+  const btn = document.getElementById('moreBtn');
+  const grid = document.getElementById('projectsGrid');
+  if (!btn || !grid) return;
+  const label = btn.querySelector('.more-label');
+  const count = grid.querySelectorAll('.pc-extra').length;
+  btn.addEventListener('click', () => {
+    const open = grid.classList.toggle('show-all');
+    btn.setAttribute('aria-expanded', open);
+    label.textContent = open ? 'SHOW FEWER PROJECTS' : 'CLICK HERE FOR MORE PROJECTS (' + count + ')';
+    if (!open) document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+  });
+})();
 
 </script>
 </body>
